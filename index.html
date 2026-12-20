@@ -2,50 +2,34 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f8f5eb">
-  <title>风之谷飞行社 · 小鸟躲避游戏</title>
-  <link rel="icon" href="bird.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script src="game.js" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101611">
+  <meta name="description" content="免登录切水果街机。滑动挥刀，躲开炸弹，挑战 45 秒高分。">
+  <title>果刃 · FRUIT ARCADE</title>
+  <link rel="icon" href="./fruit.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./game.js" defer></script>
 </head>
 <body>
-  <header class="top"><div class="top-inner">
-    <a class="brand" href="./"><img src="bird.svg" alt="" width="38" height="38"><span>风之谷飞行社<small>WIND VALLEY CLUB</small></span></a>
-    <div class="guest"><span></span> 游客模式</div>
-  </div></header>
+  <header><div class="wrap top"><div class="brand"><img src="./fruit.svg" width="37" height="37" alt=""><div>果刃<small>FRUIT ARCADE</small></div></div><div class="guest">● &nbsp; 游客可玩</div></div></header>
   <main class="wrap">
-    <section class="intro" aria-labelledby="title">
-      <div class="eyebrow"><span></span> WIND VALLEY ARCADE <span></span></div>
-      <h1 id="title">穿越<span>风之谷</span></h1>
-      <p>拍动翅膀，穿过岩柱，在风停之前飞得更远。</p>
-    </section>
+    <div class="intro"><div class="kicker">JUICE BAR / VOL. 01</div><h1>切个<span>痛快。</span></h1><p>水果飞起来的那一刻，就是你出刀的时候。</p></div>
     <div class="layout">
-      <section class="cabinet" aria-label="游戏区">
-        <div class="cabinet-top"><span><span class="light"></span> 飞行舱 <small>01</small></span><div class="tools"><button id="pause" type="button" aria-label="暂停游戏" title="暂停 / 继续（P）" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg></button><button id="sound" type="button" aria-label="开启音效" aria-pressed="false" title="开启音效"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path id="sound-wave" d="m16 10 5 5m0-5-5 5"/></svg></button></div></div>
-        <div class="stage" id="stage" tabindex="-1" aria-label="飞行操作区">
-          <canvas id="field" width="760" height="450" aria-label="风之谷飞行画面"></canvas>
-          <div class="hud" id="hud" hidden><span>本次飞行</span><strong id="score">0</strong></div>
-          <div class="overlay" id="overlay">
-            <div class="flight-note" id="panel">
-              <p class="stamp" id="stamp">✦ &nbsp; 山谷航线 / 01</p>
-              <h2 id="message">准备起飞？</h2>
-              <p id="description">穿过岩柱间的空隙，<br>看看你能飞过多少道关卡。</p>
-              <button id="play" class="primary" type="button">开始飞行 <span aria-hidden="true">↗</span></button>
-            </div>
-          </div>
+      <section class="machine" aria-label="切水果操作台">
+        <div class="machine-top"><b>✦ &nbsp; 切水果操作台</b><div class="controls"><button id="pause" type="button" disabled>暂停</button><button id="sound" type="button" aria-pressed="false">音效关</button></div></div>
+        <div class="stage"><canvas id="board" tabindex="0" aria-label="拖动切水果，也可用方向键移动准星、空格挥刀"></canvas>
+          <div class="hud" id="hud" hidden><div>本轮得分<strong id="points">0</strong></div><div><span id="meterLabel">剩余机会</span><strong id="meter">3</strong></div></div>
+          <div class="overlay" id="overlay"><div class="sheet"><div class="kicker" id="tag">鲜切挑战 / READY</div><h2 id="headline">准备出刀？</h2><p id="copy">按住划过水果，一刀切多个还能加分。小心炸弹！</p><button id="go" type="button">开始切水果　↗</button> <button id="end-run" type="button" hidden>结算本轮</button></div></div>
         </div>
-        <div class="cabinet-foot"><span>↑ <kbd>Space</kbd> / 点击画面 <b>拍翅</b></span><span class="session" id="status" role="status">等待起飞</span></div>
+        <div class="machine-foot"><span>滑动挥刀 · 松手收刀</span><strong id="status" role="status">等待开局</strong></div>
       </section>
-      <aside class="sidebar" aria-label="飞行信息">
-        <section class="record card"><div class="card-caption"><span class="icon medal" aria-hidden="true">♜</span><h2>最佳记录</h2></div><div class="best-line"><strong id="best">0</strong><span>道岩柱</span></div><p>此设备上的最高飞行成绩</p></section>
-        <section class="card modes"><div class="card-caption"><span class="icon" aria-hidden="true">≋</span><h2>选择风况</h2></div><div class="mode-buttons" role="group" aria-label="难度">
-          <button type="button" data-mode="breeze" aria-pressed="false">微风</button><button type="button" data-mode="classic" aria-pressed="true">标准</button><button type="button" data-mode="gale" aria-pressed="false">疾风</button>
-        </div><p id="mode-hint">平衡的速度和间距，适合日常飞行。</p></section>
-        <section class="card guide"><div class="card-caption"><span class="icon" aria-hidden="true">↗</span><h2>飞行指南</h2></div><dl><div><dt>拍翅上升</dt><dd><kbd>Space</kbd> / <kbd>↑</kbd></dd></div><div><dt>触屏或鼠标</dt><dd>点击游戏画面</dd></div><div><dt>暂停 / 继续</dt><dd><kbd>P</kbd> / <kbd>Esc</kbd></dd></div></dl></section>
+      <aside aria-label="玩法和记录">
+        <section class="tile record"><h2>✦ &nbsp; 最高记录</h2><strong id="best">0</strong><p id="bestLabel">经典 · 此浏览器</p></section>
+        <section class="tile"><h2>◈ &nbsp; 选择玩法</h2><div class="modes" role="group" aria-label="游戏模式"><button type="button" data-mode="classic" aria-pressed="true">经典</button><button type="button" data-mode="rush" aria-pressed="false">限时</button><button type="button" data-mode="zen" aria-pressed="false">练习</button></div><p id="hint"></p></section>
+        <section class="tile guide"><h2>↗ &nbsp; 出刀指南</h2><ul><li><b>鼠标 / 触屏</b>　按住并划过水果</li><li><b>键盘</b>　方向键移动，空格挥刀</li><li><b>连切</b>　一刀中的第 3 个起，每个 +3 分</li><li><b>暂停</b>　按 P 或 Esc</li></ul></section>
       </aside>
     </div>
-    <footer><span>✦ &nbsp; 风之谷飞行社</span><span>免登录 · 成绩仅保存在本设备</span></footer>
+    <footer>果刃 · 无需注册 · 成绩仅保存在当前浏览器</footer>
   </main>
 </body>
 </html>
